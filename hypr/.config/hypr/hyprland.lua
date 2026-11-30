@@ -339,6 +339,9 @@ hl.bind(
 -- Super + Shift + R : Capture vidéo de zone (lancer / arrêter)
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("record-toggle.sh"))
 
+-- Super + Delete : Mettre le fond d'écran actuel à la corbeille et passer au suivant
+hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("/home/minixx/.local/bin/noctalia-wallpaper-delete"))
+
 -- Touche Print : Capture plein écran enregistrée dans ~/Pictures/Screenshots
 hl.bind(
 	"Print",

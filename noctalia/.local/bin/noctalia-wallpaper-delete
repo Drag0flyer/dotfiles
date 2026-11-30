@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WALLPAPER_DIR="$HOME/Pictures/wallpapers"
+CURRENT="$(noctalia msg wallpaper-get 2>/dev/null | head -n 1 || true)"
+
+if [ -z "$CURRENT" ] || [ ! -f "$CURRENT" ]; then
+    notify-send -a "Noctalia Wallpapers" -i dialog-warning "Suppression impossible" "Aucun fond d'écran actif trouvé."
+    exit 1
+fi
+
+# Sécurité : ne supprimer que les fichiers dans ~/Pictures/wallpapers
+REAL_CURRENT="$(realpath "$CURRENT")"
+REAL_DIR="$(realpath "$WALLPAPER_DIR")"
+
+if [[ "$REAL_CURRENT" != "$REAL_DIR/"* ]]; then
+    notify-send -a "Noctalia Wallpapers" -i dialog-warning "Suppression ignorée" "Ce fond d'écran n'est pas dans $WALLPAPER_DIR."
+    exit 1
+fi
+
+BASENAME="$(basename "$REAL_CURRENT")"
+
+if gio trash "$REAL_CURRENT"; then
+    noctalia msg wallpaper-next >/dev/null 2>&1 || true
+    notify-send -a "Noctalia Wallpapers" -i user-trash "Fond d'écran supprimé" "$BASENAME déplacé dans la corbeille."
+else
+    notify-send -a "Noctalia Wallpapers" -i dialog-error "Erreur" "Impossible de déplacer $BASENAME dans la corbeille."
+    exit 1
+fi

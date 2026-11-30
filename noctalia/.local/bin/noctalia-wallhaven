@@ -17,6 +17,7 @@ import subprocess
 from pathlib import Path
 
 DEFAULT_DIR = Path.home() / "Pictures" / "wallpapers"
+DEFAULT_EXCLUDES = "-anime -religion -religious -church -crucifix -jesus -christian -islam -mosque -buddha -temple -angel -demon -bible"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 NoctaliaWallpaperSync/1.0"
 
 def send_notification(title: str, message: str, icon: str = "preferences-desktop-wallpaper"):
@@ -53,8 +54,13 @@ def fetch_wallhaven(args):
         "atleast": args.min_res,
         "ratios": args.ratios,
     }
+    query_parts = []
     if args.query:
-        params["q"] = args.query
+        query_parts.append(args.query)
+    if not args.no_filter:
+        query_parts.append(DEFAULT_EXCLUDES)
+    if query_parts:
+        params["q"] = " ".join(query_parts)
     if args.sort == "toplist":
         params["topRange"] = args.range
 
@@ -173,7 +179,8 @@ def print_custom_help():
     {C_OPT}-n, --limit <nombre>{C_RESET}     Nombre de nouveaux fonds à télécharger (défaut: 5)
     {C_OPT}-s, --sort <tri>{C_RESET}         Mode de tri : toplist (défaut), hot, views, random, date_added
     {C_OPT}-r, --range <période>{C_RESET}    Période pour toplist : 1d, 3d, 1w, 1M (défaut), 3M, 6M, 1y, all
-    {C_OPT}-c, --category <cat>{C_RESET}     Catégories : general, anime, people, all, general+anime (défaut)
+    {C_OPT}-c, --category <cat>{C_RESET}     Catégories : general (défaut), anime, people, all, general+anime
+    {C_OPT}--no-filter{C_RESET}              Désactive le filtre anti-anime et anti-religieux
     {C_OPT}--min-res <résolution>{C_RESET}   Résolution minimale requise (défaut: 1920x1080)
     {C_OPT}--ratios <ratios>{C_RESET}        Ratios d'écran acceptés (défaut: 16x9,16x10)
 
@@ -222,7 +229,8 @@ def main():
     parser.add_argument("-n", "--limit", type=int, default=5, help="Nombre de nouveaux wallpapers à télécharger (défaut: 5)")
     parser.add_argument("-s", "--sort", default="toplist", choices=["toplist", "hot", "views", "random", "date_added"], help="Tri Wallhaven (défaut: toplist)")
     parser.add_argument("-r", "--range", default="1M", choices=["1d", "3d", "1w", "1M", "3M", "6M", "1y", "all"], help="Période du top (défaut: 1M)")
-    parser.add_argument("-c", "--category", default="general+anime", help="Catégories: general, anime, people, all, ou combinaison 110 (défaut: general+anime)")
+    parser.add_argument("-c", "--category", default="general", help="Catégories: general, anime, people, all, ou combinaison 100 (défaut: general)")
+    parser.add_argument("--no-filter", action="store_true", help="Désactive l'exclusion automatique des tags anime et religieux")
     parser.add_argument("--min-res", default="1920x1080", help="Résolution minimale (défaut: 1920x1080)")
     parser.add_argument("--ratios", default="16x9,16x10", help="Ratios d'écran (défaut: 16x9,16x10)")
     parser.add_argument("-d", "--dir", default=str(DEFAULT_DIR), help=f"Dossier cible (défaut: {DEFAULT_DIR})")
