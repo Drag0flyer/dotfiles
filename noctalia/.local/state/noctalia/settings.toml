@@ -19,8 +19,8 @@ colorize_icons = true
 
 [hooks]
 session_locked = [ "noctalia msg config-set wallpaper.automation.enabled false" ]
-session_unlocked = [ "noctalia msg config-set wallpaper.automation.enabled true" ]
-started = [ "noctalia msg config-set wallpaper.automation.enabled true" ]
+session_unlocked = [ "/home/minixx/.local/bin/noctalia-wallpaper-cycle resume" ]
+started = [ "/home/minixx/.local/bin/noctalia-wallpaper-cycle resume" ]
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -162,13 +162,13 @@ transition_on_startup = true
     recursive = true
 
     [wallpaper.default]
-    path = "/home/minixx/Pictures/wallpapers/wallhaven-vp3dep.jpg"
+    path = "/home/minixx/Pictures/wallpapers/wallhaven-1q2jk9.png"
 
     [wallpaper.last]
-    path = "/home/minixx/Pictures/wallpapers/wallhaven-vp3dep.jpg"
+    path = "/home/minixx/Pictures/wallpapers/wallhaven-1q2jk9.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/minixx/Pictures/wallpapers/wallhaven-vp3dep.jpg"
+    path = "/home/minixx/Pictures/wallpapers/wallhaven-1q2jk9.png"
 
     [[wallpaper.favorite]]
     path = "/home/minixx/Pictures/wallpapers/wallpaper.jpg"
@@ -184,7 +184,7 @@ colorize_icons = true
 
 [widget.wallpaper.actions]
 left = "panel-toggle wallpaper"
-middle = "settings-open-widget"
+middle = "exec /home/minixx/.local/bin/noctalia-wallpaper-cycle toggle"
 right = "exec /home/minixx/.local/bin/noctalia-wallhaven -s random -n 3 --set"
 scroll_down = "wallpaper-previous"
 scroll_up = "wallpaper-next"
